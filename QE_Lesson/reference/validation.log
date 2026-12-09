@@ -1,0 +1,20 @@
+1_cutoff/ecut_20/pw.out -22.83602199
+1_cutoff/rho_500/pw.out -22.83805241
+1_cutoff/rho_200/pw.out -22.83804065
+1_cutoff/ecut_60/pw.out -22.83807168
+1_cutoff/ecut_50/pw.out -22.83805165
+1_cutoff/ecut_40/pw.out -22.83795744
+1_cutoff/rho_300/pw.out -22.83805048
+1_cutoff/rho_400/pw.out -22.83805165
+1_cutoff/ecut_30/pw.out -22.83783204
+2_kpoints/k_8/pw.out -22.8395471
+2_kpoints/k_6/pw.out -22.83807168
+2_kpoints/k_2/pw.out -22.65196066
+2_kpoints/k_4/pw.out -22.82600505
+2_kpoints/k_10/pw.out -22.8397798
+3_electronic_structure/pdos/scf/pw.out -22.8395471
+3_electronic_structure/bands/scf/pw.out -22.8395471
+4_adsorption/h2/pw.out -2.33310695
+4_adsorption/clean/pw.out -118.45905576
+4_adsorption/covered/pw.out -120.73760272
+All UPF hashes, input geometries, pseudo paths, completed outputs checked.

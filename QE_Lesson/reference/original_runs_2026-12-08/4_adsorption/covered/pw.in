@@ -1,0 +1,27 @@
+&CONTROL
+ calculation='scf', prefix='sample', outdir='./tmp',
+ pseudo_dir='../../pseudo', tprnfor=.true., verbosity='high',
+/
+&SYSTEM
+ ibrav=0, nat=5, ntyp=2, input_dft='PBE',
+ ecutwfc=60, ecutrho=480, occupations='smearing', smearing='mv', degauss=0.02,
+ 
+/
+&ELECTRONS
+ conv_thr=1.0d-9, electron_maxstep=150, mixing_beta=0.3,
+/
+ATOMIC_SPECIES
+Al 26.9815385 Al.pbe-n-kjpaw_psl.1.0.0.UPF
+H 1.008 H.pbe-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+2.8637824638 0.0000000000 0.0000000000
+1.4318912319 2.4801083646 0.0000000000
+0.0000000000 0.0000000000 20.6765371804
+ATOMIC_POSITIONS angstrom
+Al 1.4318912319 0.8267027882 8.0000000000
+Al -0.0000000000 1.6534055764 10.3382685902
+Al 0.0000000000 0.0000000000 12.6765371804
+H 0.0000000000 0.0000000000 14.2765371804
+H 1.4318912319 0.8267027882 6.4000000000
+K_POINTS automatic
+6 6 1 0 0 0

@@ -1,0 +1,22 @@
+# Benzene: 30 vibrational modes. To keep the run short: smaller basis (def2-SVP) and
+# grid DEFGRID2 (part 1 showed that the DEFGRID2 error is below 0.1 meV for water).
+! PBE0 def2-SVP RIJCOSX def2/J DEFGRID2 TightSCF TightOpt Freq NoAutoStart
+%maxcore 1500
+%elprop
+  Polar 1        # analytic polarizability -> Raman activities
+end
+
+* xyz 0 1
+C    0.000000   1.395248   0.000000
+C    1.208320   0.697624   0.000000
+C    1.208320  -0.697624   0.000000
+C    0.000000  -1.395248   0.000000
+C   -1.208320  -0.697624   0.000000
+C   -1.208320   0.697624   0.000000
+H    0.000000   2.482360   0.000000
+H    2.149787   1.241180   0.000000
+H    2.149787  -1.241180   0.000000
+H    0.000000  -2.482360   0.000000
+H   -2.149787  -1.241180   0.000000
+H   -2.149787   1.241180   0.000000
+*

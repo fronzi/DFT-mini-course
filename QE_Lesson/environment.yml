@@ -1,0 +1,9 @@
+name: QE-lesson
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - matplotlib
+  - ase
+  - nbformat
+  - ipykernel

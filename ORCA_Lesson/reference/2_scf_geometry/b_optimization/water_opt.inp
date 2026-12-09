@@ -1,0 +1,10 @@
+# Geometry optimization starting from the same distorted water molecule.
+# TightOpt = tighter thresholds on gradient and step.
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 TightSCF TightOpt NoAutoStart
+%maxcore 1000
+
+* xyz 0 1
+O   0.000000  0.000000  0.000000
+H   0.990000  0.000000  0.000000
+H  -0.290000  0.990000  0.000000
+*

@@ -1,0 +1,10 @@
+# Convergence test, BASIS series: only the orbital basis changes (def2-TZVP).
+# Water, fixed geometry: linear (same r, angle = 180 deg).
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 VeryTightSCF SP NoAutoStart
+%maxcore 1000
+
+* xyz 0 1
+O   0.000000  0.000000  0.000000
+H   0.957320  0.000000  0.000000
+H  -0.957320  0.000000  0.000000
+*
