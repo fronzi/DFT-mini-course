@@ -1,0 +1,112 @@
+[
+  [
+    "The numerical question",
+    "How accurately can we compute a crystal energy?",
+    "Si: a two-atom diamond primitive cell\nCompare energies while changing one numerical parameter.\nChoose a tolerance before selecting a cutoff or k mesh.\nThen construct an adsorption energy from three calculations."
+  ],
+  [
+    "Read the lattice first",
+    "An ideal input geometry defines the physical model",
+    "Si conventional lattice parameter: 5.43 Å, imposed\nPrimitive cell: 2 atoms, nonorthogonal vectors\nOpen structures/si.cif in VESTA or ASE.\nMeasure the nearest neighbour distance: a√3/4.\nIdentify tetrahedral coordination across cell boundaries."
+  ],
+  [
+    "Gaussian bases become plane waves",
+    "ORCA basis labels and QE cutoffs control different expansions",
+    "ORCA: atom-centred Gaussian functions, def2-SVP/TZVP/QZVP\nQE: ψ(n,k) = ΣG c(n,k,G) exp[i(k+G)·r]\nRetain G when ℏ²|k+G|²/(2m) ≤ ecutwfc.\necutwfc is in Ry. Increasing it enlarges the basis.\nPseudopotentials remove the need to resolve core oscillations."
+  ],
+  [
+    "The density needs its own cutoff",
+    "ecutrho controls density and augmentation representation",
+    "Si uses a PBE ultrasoft pseudopotential.\nMain sweep: ecutwfc = 20, 30, 40, 50, 60 Ry\nKeep ecutrho / ecutwfc = 8 and k mesh = 6³.\nSecond sweep: ecutrho = 200, 300, 400, 500 Ry at 50 Ry.\nEight is a test choice. Check the density cutoff independently."
+  ],
+  [
+    "Run the cutoff experiment",
+    "Work from the QE_Lesson folder",
+    "bash scripts/run.sh 1_cutoff/ecut_*/pw.in\nbash scripts/run.sh 1_cutoff/rho_*/pw.in\npython scripts/analyze.py cutoff\nRead ! total energy in each pw.out, in Ry per cell.\nCheck electronic convergence and JOB DONE before extraction."
+  ],
+  [
+    "Choose a finite-reference tolerance",
+    "Use energy per atom and test all larger sampled settings",
+    "δE = [E(setting) − E(last setting)] × 13.605693122994 / 2\nThis expression gives eV/atom for the two-atom Si cell.\nTeaching criterion: |δE| < 1 meV/atom.\nThe largest setting is a finite reference, not the exact limit.\nExtend the sweep and recheck the selected k mesh."
+  ],
+  [
+    "Bloch states require k integration",
+    "The periodic crystal introduces a numerical decision absent for an isolated molecule",
+    "ORCA molecular orbitals have discrete energy levels.\nPeriodic Bloch states depend on wavevector k.\nK_POINTS automatic: n n n 0 0 0\nTest n = 2, 4, 6, 8, 10 with fixed 60/480 Ry.\nThe zeros specify no offset. Symmetry reduces the actual mesh."
+  ],
+  [
+    "Run the k-point experiment",
+    "Integration error need not decrease monotonically",
+    "bash scripts/run.sh 2_kpoints/k_*/pw.in\npython scripts/analyze.py kpoints\nHold geometry, UPF, cutoff and occupations fixed.\nCompare every mesh with the largest sampled mesh.\nRepeat a cutoff check after selecting the final k mesh."
+  ],
+  [
+    "Cell and core treatment change the input",
+    "Why QE needs parameters beyond molecular coordinates",
+    "CELL_PARAMETERS: periodic translations and reciprocal lattice\nATOMIC_POSITIONS: positions with explicit units\nATOMIC_SPECIES / UPF: effective core and valence description\npseudo_dir: where those exact UPF datasets reside\noutdir + prefix: persistent state for restart and postprocessing\nAbsolute QE and all-electron ORCA energies have different references."
+  ],
+  [
+    "SCF, occupations and spin need care",
+    "Presets do not map one-to-one between ORCA and QE",
+    "TightSCF versus conv_thr: different convergence definitions\nQE conv_thr = 10⁻⁹ Ry here, estimated SCF energy error per cell\nSi: fixed occupations, nonmagnetic neutral PBE\nAl metal: smearing='mv', degauss=0.02 Ry\nConverge metal smearing together with k sampling.\nMultiplicity and periodic magnetization are not universally interchangeable."
+  ],
+  [
+    "Bands and pDOS answer different questions",
+    "Optional electronic-structure extension",
+    "Bands: SCF, k path L–Γ–X–W, then bands.x\npDOS: separate SCF, uniform NSCF 10³ mesh, then projwfc.x\nUse one common zero: bands-branch SCF highest occupied level.\npDOS sums Si-s and Si-p projections across both atoms.\nGaussian width 0.01 Ry, energy step 0.02 eV.\nA Kohn–Sham gap differs from fundamental and optical gaps."
+  ],
+  [
+    "View hydrogen on Al(111)",
+    "A symmetric small slab keeps the final example explicit",
+    "Three Al layers in a 1×1 surface cell, a = 4.05 Å imposed\nOne H on each face at an initial height of 1.6 Å\nBoth H atoms occupy atop sites. Geometry remains fixed.\nSymmetry cancels the ideal perpendicular net dipole.\nThis is high coverage, not an isolated adsorbate limit.\nOpen structures/al111_2h.cif and measure the H heights."
+  ],
+  [
+    "Balance the adsorption reaction",
+    "slab + H₂ → slab+2H",
+    "Eads/H = [E(slab+2H) − E(slab) − E(H₂)] / 2\nThree calculations use matching PBE and H/Al datasets.\nSlabs: 6×6×1 k mesh, 60/480 Ry, identical smearing\nH₂: singlet, Γ only, 12 Å cubic box, 60/480 Ry\nNegative Eads means exothermic relative to ½H₂ in this model.\nNo atomic H reference is needed."
+  ],
+  [
+    "Compute the three energies",
+    "The analysis refuses incomplete or nonconverged SCF outputs",
+    "bash scripts/run.sh 4_adsorption/h2/pw.in\nbash scripts/run.sh 4_adsorption/clean/pw.in\nbash scripts/run.sh 4_adsorption/covered/pw.in\npython scripts/analyze.py adsorption\nRecord raw Ry energies and the final result in eV/H.\nThe output is a fixed-geometry electronic adsorption energy."
+  ],
+  [
+    "Interpret the model before the number",
+    "A fixed single point does not establish equilibrium adsorption",
+    "Relax H₂, slab and adsorbates for an equilibrium comparison.\nTest adsorption sites, slab thickness, vacuum and coverage.\nConverge Eads itself versus cutoffs, k mesh and smearing.\nQE printed metal energy includes the finite-smearing entropy term.\nZPE and thermal terms are absent from this example.\nNumerical convergence does not validate the PBE approximation."
+  ],
+  [
+    "Make a prediction and test it",
+    "Change both H heights from 1.6 to 2.0 Å",
+    "Copy the covered case into a new directory.\nKeep the clean slab and molecular reference unchanged.\nPredict the sign of the energy change before running.\nCompare the resulting Eads values and explain the outcome.\nDo two heights locate a minimum? Propose the next calculation."
+  ],
+  [
+    "What to report",
+    "A reproducible result includes its reference and limitations",
+    "Convergence curves: CSV, labelled axes, units and finite reference\nChosen settings: tolerance and checks at larger sampled values\nBands/pDOS: common energy zero, path and orbital projections\nAdsorption: balanced equation, raw energies and sign convention\nUPF hashes, code version and input geometry provenance\nReport failed or missing calculations explicitly."
+  ],
+  [
+    "Methods and technical references",
+    "Use the release manual and preserve pseudopotential provenance",
+    "QE input manuals: quantum-espresso.org/Doc/INPUT_PW.html\nAlso INPUT_BANDS.html and INPUT_PROJWFC.html\nGiannozzi et al. (2009), doi:10.1088/0953-8984/21/39/395502\nDal Corso (2014), doi:10.1016/j.commatsci.2014.07.043\nPBE PSLibrary 1.0.0 UPFs: official QE repository\nExact download URLs and SHA256: pseudo/manifest.json"
+  ],
+  [
+    "Si cutoff: actual computed energies",
+    "QE 7.1, fixed 6³ mesh",
+    "20 Ry: 13.943727 meV/atom above 60 Ry\n30 Ry: 1.630234 meV/atom\n40 Ry: 0.777157 meV/atom\n50 Ry: 0.136261 meV/atom\nSource: 1_cutoff/ecut_convergence.csv"
+  ],
+  [
+    "Si k mesh: actual computed energies",
+    "QE 7.1, fixed 60/480 Ry",
+    "2³: 1277.704791 meV/atom above 10³\n4³: 93.707511 meV/atom\n6³: 11.620078 meV/atom\n8³: 1.583022 meV/atom\n10³ still requires a denser convergence reference."
+  ],
+  [
+    "Si electronic structure from actual QE outputs",
+    "Common SCF occupied reference: 6.2076 eV",
+    "Figures: figures/si_bands.png and figures/si_pdos.png\nNumerical sources: corresponding CSV files\nPath L–Γ–X–W, separate uniform NSCF mesh\nSee STUDENT_GUIDE.md for projection definitions and normalization."
+  ],
+  [
+    "Fixed atop geometry gives +0.3712 eV/H",
+    "Actual QE 7.1 result relative to ½H₂, before relaxation",
+    "E(clean slab) = -118.45905576 Ry\nE(slab+2H) = -120.73760272 Ry\nE(H₂) = -2.33310695 Ry\nEads/H = +0.37116324 eV/H\nThis fixed configuration is endothermic. Relaxation remains to do."
+  ]
+]

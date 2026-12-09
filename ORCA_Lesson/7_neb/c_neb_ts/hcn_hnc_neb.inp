@@ -1,0 +1,10 @@
+# Nudged elastic band (NEB) from HCN to HNC, then transition-state optimization and frequencies.
+# Run a_reactant_HCN and b_product_HNC first: this job reads their optimized geometries.
+! PBE0 def2-SVP RIJCOSX def2/J TightSCF NEB-TS Freq NoAutoStart
+%maxcore 1000
+%neb
+  NEB_END_XYZFILE "../b_product_HNC/hnc_opt.xyz"    # product = last image
+  NImages 5                                         # images between reactant and product
+end
+
+* xyzfile 0 1 ../a_reactant_HCN/hcn_opt.xyz

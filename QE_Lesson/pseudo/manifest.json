@@ -1,0 +1,14 @@
+{
+  "Si.pbe-n-rrkjus_psl.1.0.0.UPF": {
+    "url": "https://pseudopotentials.quantum-espresso.org/upf_files/Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "669fb75395a9d26973b0ea1ce8223bbcb30d3396c5d48bf5e794d1243c52375a"
+  },
+  "Al.pbe-n-kjpaw_psl.1.0.0.UPF": {
+    "url": "https://pseudopotentials.quantum-espresso.org/upf_files/Al.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "450c947cbbf30c33a5a77685bbe9a270947816f8a93837c02c749d0ee4e3ab4a"
+  },
+  "H.pbe-kjpaw_psl.1.0.0.UPF": {
+    "url": "https://pseudopotentials.quantum-espresso.org/upf_files/H.pbe-kjpaw_psl.1.0.0.UPF",
+    "sha256": "dd48be99c7a91c4163ed123cdac938af189a9f62f382c41e3f664d00a586839d"
+  }
+}

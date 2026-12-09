@@ -1,0 +1,27 @@
+# Conda environment for the ORCA lesson (notebook, analysis scripts, slide builder).
+#
+#   conda env create -f environment.yml        # creates the env "DFT"
+#   conda activate DFT
+#   python tests/test_scripts.py               # 16 checks, a few seconds
+#
+# To add the packages to an EXISTING env called DFT instead:
+#   conda env update -n DFT -f environment.yml
+#   (or, with the env active:  python -m pip install -r requirements.txt)
+#
+# ORCA itself is not a conda package: install ORCA 6.1 separately and put `orca` in PATH
+# or set ORCA_BIN. pandoc + xelatex are needed only to rebuild the PDF documents.
+name: DFT
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy>=1.26          # tested with 2.3.5
+  - scipy                # not used by the lesson scripts; already in the env
+  - matplotlib>=3.8      # tested with 3.11.2
+  - ase>=3.23            # tested with 3.29.0: read xyz / cube, draw structures
+  - ipykernel            # lets VS Code use this env as notebook kernel (tested 7.4.0)
+  - nbformat             # only to execute the notebook from the command line
+  - nbclient             # only to execute the notebook from the command line
+  - python-pptx          # only to rebuild slides/ORCA_Lesson.pptx (tested 1.0.2)
+  - pillow               # used by the slide builder
+  - pip

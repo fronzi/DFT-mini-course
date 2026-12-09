@@ -1,0 +1,14 @@
+# Same as a_formaldehyde_tda but with full TDDFT instead of the Tamm-Dancoff approximation.
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 TightSCF SP NoAutoStart
+%maxcore 1000
+%tddft
+  NRoots 6       # number of excited states
+  TDA false      # full TDDFT (linear response, no Tamm-Dancoff approximation)
+end
+
+* xyz 0 1
+C   0.000000   0.000000   0.000000
+O   0.000000   0.000000   1.208000
+H   0.000000   0.938000  -0.585000
+H   0.000000  -0.938000  -0.585000
+*

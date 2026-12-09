@@ -1,0 +1,9 @@
+# pip alternative to environment.yml (versions = those tested on 17 Nov 2026, Python 3.13.11)
+numpy==2.3.5
+matplotlib==3.11.2
+ase==3.29.0
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0
+python-pptx==1.0.2
+pillow==13.0.0

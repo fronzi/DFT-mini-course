@@ -1,0 +1,9 @@
+# Open-shell molecule: nitric oxide, one unpaired electron (doublet, 2S+1 = 2).
+# UKS = separate spin-up and spin-down orbitals.
+! UKS PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 TightSCF SP NoAutoStart
+%maxcore 1000
+
+* xyz 0 2
+N   0.000000  0.000000  0.000000
+O   0.000000  0.000000  1.151000
+*

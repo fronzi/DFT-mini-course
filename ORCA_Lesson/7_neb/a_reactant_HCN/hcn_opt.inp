@@ -1,0 +1,10 @@
+# Reactant of the isomerization HCN -> HNC: optimize hydrogen cyanide.
+# Smaller basis (def2-SVP) than the rest of the lesson: the NEB needs many gradients.
+! PBE0 def2-SVP RIJCOSX def2/J TightSCF TightOpt NoAutoStart
+%maxcore 1000
+
+* xyz 0 1
+H   0.000000  0.000000 -1.070000
+C   0.000000  0.000000  0.000000
+N   0.000000  0.000000  1.150000
+*

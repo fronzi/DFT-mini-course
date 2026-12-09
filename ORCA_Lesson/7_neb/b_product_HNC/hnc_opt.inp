@@ -1,0 +1,10 @@
+# Product of the isomerization HCN -> HNC: optimize hydrogen isocyanide.
+# Same atom order as the reactant (H, C, N): the NEB matches atoms by their position in the list.
+! PBE0 def2-SVP RIJCOSX def2/J TightSCF TightOpt NoAutoStart
+%maxcore 1000
+
+* xyz 0 1
+H   0.000000  0.000000  2.170000
+C   0.000000  0.000000  0.000000
+N   0.000000  0.000000  1.170000
+*

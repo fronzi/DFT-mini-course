@@ -1,0 +1,12 @@
+# CO2: a centrosymmetric molecule. Compare IR and Raman activity mode by mode.
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 TightSCF TightOpt Freq NoAutoStart
+%maxcore 1000
+%elprop
+  Polar 1        # analytic polarizability -> Raman activities
+end
+
+* xyz 0 1
+C    0.000000   0.000000   0.000000
+O    0.000000   0.000000   1.178658
+O    0.000000   0.000000  -1.178658
+*

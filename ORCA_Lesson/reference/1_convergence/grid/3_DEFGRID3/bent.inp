@@ -1,0 +1,10 @@
+# Convergence test, GRID series: only the integration grid changes (DEFGRID3).
+# Water, fixed bent geometry.
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 VeryTightSCF SP NoAutoStart
+%maxcore 1000
+
+* xyz 0 1
+O   0.000000  0.000000  0.000000
+H   0.757000  0.000000  0.586000
+H  -0.757000  0.000000  0.586000
+*
