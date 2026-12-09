@@ -115,3 +115,6 @@ broadening is not converged in its fine structure; the adsorption energy is an u
 3-layer, electronic-energy example (no zero-point energy, one coverage, one site).
 The first set of runs (8 December) gave the same energies for every input that did not change.
 No experimental value is quoted.
+
+`3_electronic_structure/plot_pdos.py` plots the projected DOS alone (any prefix, any number of atoms;
+`--per-atom`, `--emin`, `--emax`) and checks that the DOS integrates to the number of electrons.
