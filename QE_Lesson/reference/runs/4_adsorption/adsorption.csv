@@ -1,0 +1,5 @@
+quantity,value,unit
+clean,-118.45905576,Ry per cell
+covered,-120.73760272,Ry per cell
+h2,-2.33310695,Ry per cell
+E_ads_fixed_geometry,0.3711632403668107,eV per H

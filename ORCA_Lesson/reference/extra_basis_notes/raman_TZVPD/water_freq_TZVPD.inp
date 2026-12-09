@@ -1,0 +1,13 @@
+# Same as 3_vibrations/a_water but with diffuse functions (def2-TZVPD): effect on Raman activities.
+# Opt and Freq MUST use the same method, basis and grid.
+! PBE0 def2-TZVPD RIJCOSX def2/J DEFGRID3 TightSCF TightOpt Freq NoAutoStart
+%maxcore 1000
+%elprop
+  Polar 1        # analytic polarizability -> Raman activities
+end
+
+* xyz 0 1
+O   0.000000  0.000000  0.000000
+H   0.990000  0.000000  0.000000
+H  -0.290000  0.990000  0.000000
+*

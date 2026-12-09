@@ -1,0 +1,13 @@
+# Potential energy curve of HCl: scan the H-Cl distance from 1.08 to 1.48 A in 9 steps.
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 TightSCF Opt NoAutoStart
+%maxcore 1000
+%geom
+  Scan
+    B 0 1 = 1.08, 1.48, 9     # bond between atoms 0 and 1: start, end, number of points
+  end
+end
+
+* xyz 0 1
+H   0.000000  0.000000  0.000000
+Cl  0.000000  0.000000  1.280000
+*

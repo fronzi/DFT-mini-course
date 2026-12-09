@@ -1,0 +1,22 @@
+# Orbitals and projected DOS of benzene at its optimized geometry.
+# Geometry: optimized PBE0/def2-SVP benzene from 3_vibrations/c_benzene (benzene_freq.xyz).
+! PBE0 def2-SVP RIJCOSX def2/J DEFGRID3 TightSCF SP NoAutoStart
+%maxcore 1500
+%output
+  Print[P_ReducedOrbPopMO_L] 1   # Loewdin atom/shell weights of every MO -> pDOS
+end
+
+* xyz 0 1
+C   -0.000000   1.394922   0.000000
+C    1.208041   0.697462  -0.000001
+C    1.208041  -0.697462   0.000001
+C    0.000000  -1.394921   0.000000
+C   -1.208041  -0.697462   0.000000
+C   -1.208041   0.697463   0.000001
+H    0.000001   2.487933   0.000000
+H    2.154619   1.243974  -0.000001
+H    2.154619  -1.243975   0.000001
+H    0.000001  -2.487932  -0.000001
+H   -2.154619  -1.243975  -0.000002
+H   -2.154620   1.243974   0.000001
+*

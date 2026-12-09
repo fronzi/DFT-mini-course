@@ -5,3 +5,10 @@ Thumbs.db
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Calculation scratch and regenerable files
+tmp/
+*.tmp
+*.cube
+.mplconfig/
+old_2*/

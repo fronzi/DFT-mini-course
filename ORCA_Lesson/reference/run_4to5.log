@@ -1,0 +1,5 @@
+DONE     4_electronic_structure/a_water/water_orbitals.inp   (3 s)
+DONE     5_more_orca/a_solvent_cpcm/water_cpcm.inp   (3 s)
+DONE     5_more_orca/b_uvvis_tddft/formaldehyde_tddft.inp   (9 s)
+DONE     5_more_orca/c_open_shell_NO/no_doublet.inp   (6 s)
+DONE     5_more_orca/d_bond_scan_HCl/hcl_scan.inp   (41 s)

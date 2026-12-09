@@ -1,0 +1,13 @@
+# Orbitals, density and projected DOS of water at its optimized geometry.
+# Geometry: optimized PBE0/def2-TZVP water from 2_scf_geometry/b_optimization (water_opt.xyz).
+! PBE0 def2-TZVP RIJCOSX def2/J DEFGRID3 TightSCF SP NoAutoStart
+%maxcore 1000
+%output
+  Print[P_ReducedOrbPopMO_L] 1   # Loewdin atom/shell weights of every MO -> pDOS
+end
+
+* xyz 0 1
+O  -0.002592   0.020569   0.000000
+H   0.956917   0.022962   0.000000
+H  -0.254326   0.946469   0.000000
+*

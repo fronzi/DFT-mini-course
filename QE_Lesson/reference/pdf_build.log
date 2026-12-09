@@ -1,0 +1,22 @@
+
+thread 'main' (1614140) panicked at src/config.rs:154:18:
+called `Result::unwrap()` on an `Err` value: while updating bundle check time in "/Users/user/Library/Caches/TectonicProject.Tectonic/bundles/hashes/https,58,,47,,47,relay.fullyjustified.net,47,default_bundle_v33.lock" in cache
+
+Caused by:
+    0: couldn't open /Users/user/Library/Caches/TectonicProject.Tectonic/bundles/hashes/https,58,,47,,47,relay.fullyjustified.net,47,default_bundle_v33.lock for writing
+    1: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Error producing PDF.
+note: reading from standard input; outputs will appear under the base name "texput"
+
+
+thread 'main' (1614270) panicked at src/config.rs:154:18:
+called `Result::unwrap()` on an `Err` value: while updating bundle check time in "/Users/user/Library/Caches/TectonicProject.Tectonic/bundles/hashes/https,58,,47,,47,relay.fullyjustified.net,47,default_bundle_v33.lock" in cache
+
+Caused by:
+    0: couldn't open /Users/user/Library/Caches/TectonicProject.Tectonic/bundles/hashes/https,58,,47,,47,relay.fullyjustified.net,47,default_bundle_v33.lock for writing
+    1: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Error producing PDF.
+note: reading from standard input; outputs will appear under the base name "texput"
+
